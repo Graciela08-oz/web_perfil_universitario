@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Universitario</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<!--login-->
+<section id="login">
+
+    <div class="login-img">
+        <img src="imagenes/login.png" alt="login">
+    </div>
+
+    <h1>Sistema Universitario</h1>
+    <h2>Iniciar Sesión</h2>
+
+    <form onsubmit="return false;">
+
+    
+        <input type="text" id="loginCI" placeholder="ID Registro">
+        <input type="password" id="loginPassword" placeholder="Contraseña">
+
+        <button type="button" id="btnLogin">Ingresar</button>
+
+    </form>
+
+    <p>
+        ¿No tienes cuenta?
+        <a href="#" id="goRegistro">Registrarse</a>
+    </p>
+
+</section>
+
+<div id="transitionGif" class="transicion">
+    <img src="imagenes/1.gif" alt="transicion">
+</div>
+<section id="registro" style="display:none;">
+
+    <h2>Registro Estudiantil</h2>
+
+     <input type="text" id="regRegistro" placeholder="ID Registro">
+    <input type="text" id="regNombre" placeholder="Nombre">
+    <input type="text" id="regApellido" placeholder="Apellido">
+    <input type="text" id="regCI" placeholder="CI">
+    <p>Fecha de Nacimiento..</p>
+    <input type="date" id="regFechaNacimiento" placeholder="fecha de nacimiento">
+    <select id="regGenero">
+        <option value="">Seleccionar género</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+    </select>
+    <select id="regCarrera" ></select>
+    <p>Semestre</p>
+    <select id="regSemestre">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+    </select>
+    <h3>Crea una Contraseña</h>
+    <input type="password" id="regPassword" placeholder="Contraseña">
+
+    <button type="button" id="btnRegistrar">Registrar</button>
+
+    <p>
+        <a href="#" id="goLogin">Volver al login</a>
+    </p>
+
+</section>
+<div id="gifRegistroExito" class="transicion">
+    <img src="imagenes/2.gif" alt="registro exitoso">
+</div>
+<section id="sistema" style="display: none;">
+
+  <div class="contenedor">
+    <aside>
+        <h3>Sistema</h3>
+        <ul>
+            <li onclick="mostrarSeccion('inicio')">Inicio</li>
+            <li onclick="mostrarSeccion('perfil')">Mi perfil</li>
+            <li onclick="cerrarSesion()">Cerrar sesión</li>
+        </ul>
+    </aside>
+    <main>
+       <section id="inicio">
+            
+           <p class="facultad">
+                Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones
+            </p>
+            <div style="text-align:center;">
+                <img src="imagenes/logo.png" width="120" alt="logo">
+            </div>
+
+             <h1 class="typing">Bienvenido a la FICCT...</h1>
+</section>
+   <section id="perfil" style="display:none;">
+
+  <h2>Mi perfil</h2>
+
+  <div class="card">
+        <div class="perfil-header">
+        <img src="imagenes/user.png" alt="perfil" id="fotoPerfil">
+        <h3 id="nombreCompleto">Estudiante</h3>
+    </div>
+    <h3>Datos personales</h3>
+
+    <p><b>CI:</b> <span id="p_ci"></span></p>
+    <p><b>Nombre:</b> <span id="p_nombre"></span></p>
+    <p><b>Apellido:</b> <span id="p_apellido"></span></p>
+    <p><b>Fecha nacimiento:</b> <span id="p_fecha"></span></p>
+    <p><b>Género:</b> <span id="p_genero"></span></p>
+  </div>
+
+  <div class="card">
+    <h3>Datos académicos</h3>
+
+    <p><b>ID Registro:</b> <span id="p_registro"></span></p>
+    <p><b>Carrera:</b> <span id="p_carrera"></span></p>
+    <p><b>Semestre:</b> <span id="p_semestre"></span></p>
+    <p><b>Estado:</b> <span id="p_estado"></span></p>
+  </div>
+
+  <div class="card edit">
+    <h3>Actualizar datos</h3>
+
+    <label>Teléfono</label>
+    <input id="perfilTelefono">
+
+    <label>Correo</label>
+    <input id="perfilCorreo">
+
+    <button id="btnGuardarPerfil">Guardar cambios</button>
+  </div>
+
+</section>
+<div id="transitionGif" class="transicion">
+    <img src="imagenes/2.gif" alt="transicion">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</body>
+</html>
